@@ -84,6 +84,19 @@ textarea{width:100%;min-height:150px;font:500 25px/32px Caveat,cursive;color:var
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin:12px 0}
 .wi{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:10px 12px}
 .wi textarea{min-height:0;font-size:22px;line-height:1.2;background:none;resize:none}
+.special{position:relative;border:2.5px solid var(--ink);border-radius:18px;padding:20px 18px 40px;margin:6px 0 18px;color:#fff;background:linear-gradient(135deg,#ff5fa2,#b48cff 55%,#5ab8ff);box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.special h3{font:400 30px/1.15 Pacifico,cursive;margin:0 0 4px;text-shadow:2px 2px 0 #3b234055}
+.special .sp-p{margin:0 0 6px;font:700 24px/1.2 Caveat,cursive}
+.sp-st{position:absolute;right:-4px;bottom:-8px;display:flex;gap:2px;opacity:.95}.sp-st svg{width:42px;height:42px}
+#sayov{position:fixed;inset:0;z-index:40;background:#3b234088;display:grid;place-items:center;padding:24px}
+#sayov[hidden]{display:none}
+.saycard{position:relative;background:#fff6cc;border:2.5px solid var(--ink);border-radius:8px;padding:28px 22px 20px;max-width:380px;width:100%;box-shadow:6px 6px 0 var(--pink);transform:rotate(-1.5deg);text-align:center}
+.saycard .tape{position:absolute;top:-12px;left:50%;margin-left:-50px;width:100px;height:24px}
+.saycard p{font:700 32px/1.15 Caveat,cursive;margin:8px 0 10px}
+.letter h3,.card h3{font:700 22px/1.15 Caveat,cursive;margin:4px 0}
+.otdi{margin-top:8px}.otdi span{display:block;font:600 21px/1.2 Caveat,cursive}
+.otdt{display:flex;gap:6px;margin-top:6px}.otdt img{width:64px;height:64px;object-fit:cover;border:3px solid #fff;border-radius:4px;background:#fff}
+select.chip{appearance:auto}
 .otd{margin-top:22px;padding:14px 16px;background:var(--sky);color:#fff;border-radius:16px;border:2.5px solid var(--ink);transform:rotate(.6deg)}
 .note{background:#fff;border-radius:18px;padding:16px;margin-top:12px;border:2.5px solid var(--ink)}
 .section{margin-top:28px}
@@ -122,6 +135,7 @@ body.locked .wrap,body.locked .nav{visibility:hidden}
   </header>
 
   <section id="today">
+    <div class="special" id="special" hidden></div>
     <div class="wish" id="wish" hidden></div>
     <div class="row" style="margin:0"><button class="btn s" id="prev" aria-label="Previous day">‹</button><input type="date" id="pick" class="btn s"><button class="btn s" id="next" aria-label="Next day">›</button></div>
     <div class="page" id="pg">
@@ -139,11 +153,17 @@ body.locked .wrap,body.locked .nav{visibility:hidden}
     <div class="row"><span class="lbl">Today felt</span><div class="chips" id="moods"></div></div>
     <div class="row"><span class="lbl">Paper &amp; tape</span><div class="chips" id="tapes"></div></div>
     <div class="row"><button class="btn p" id="save">Save this page ♡</button><span class="status" id="status"></span></div>
-    <input type="file" id="file" accept="image/*" multiple hidden>
+    <input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="cam" accept="image/*" capture="environment" hidden>
     <div class="otd" id="otd" hidden></div>
   </section>
 
-  <section id="book" hidden><div class="stats" id="stats"></div><div class="shelf" id="shelf"></div><div class="section" id="wishlist"></div></section>
+  <section id="book" hidden>
+    <div class="chips" id="booktabs" style="margin-bottom:12px"><button class="chip" data-b="pages">Pages</button><button class="chip" data-b="wishes">Wishes &amp; sayings</button><button class="chip" data-b="letters">Letters</button><button class="chip" data-b="recipes">Recipes</button></div>
+    <div id="bk-pages"><div class="stats" id="stats"></div><div class="shelf" id="shelf"></div></div>
+    <div id="bk-wishes" hidden><div id="wishlist"></div><div class="section" id="sayings"></div></div>
+    <div id="bk-letters" hidden></div>
+    <div id="bk-recipes" hidden></div>
+  </section>
 
   <section id="recap" hidden>
     <div class="chips" id="period"><button class="chip" data-p="week" aria-pressed="true">Week</button><button class="chip" data-p="month" aria-pressed="false">Month</button><button class="chip" data-p="year" aria-pressed="false">Year</button></div>
@@ -156,6 +176,7 @@ body.locked .wrap,body.locked .nav{visibility:hidden}
   <section id="settings" hidden>
     <h2>Privacy lock</h2>
     <div class="note" id="locknote"></div>
+    <div class="section" id="daysbox"></div>
     <div class="section"><h2>Where your pages live</h2>
     <div id="conn"></div>
     <form id="ghform">
@@ -172,11 +193,12 @@ body.locked .wrap,body.locked .nav{visibility:hidden}
     <p class="status" id="impst"></p></div>
   </section>
 </div>
+<div id="sayov" hidden><div class="saycard"><span class="tape t0"></span><div class="lbl" id="saylbl"></div><p id="saytxt"></p><div class="status" id="sayx"></div><button class="btn p" id="sayok">♡</button></div></div>
 <nav class="nav" role="tablist">
   <button role="tab" data-v="today" aria-selected="true" style="--c:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Today</button>
   <button role="tab" data-v="book" aria-selected="false" style="--c:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>Our book</button>
   <button role="tab" data-v="recap" aria-selected="false" style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Recap</button>
   <button role="tab" data-v="settings" aria-selected="false" style="--c:var(--lilac)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button>
 </nav>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>
