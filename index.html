@@ -99,6 +99,19 @@ textarea{width:100%;min-height:150px;font:500 25px/32px Caveat,cursive;color:var
 select.chip{appearance:auto}
 .garden{background:#e8fbff;border:2.5px solid var(--ink);border-radius:18px;padding:14px 14px 6px;margin-bottom:12px;box-shadow:4px 4px 0 var(--mint)}
 .garden svg{width:100%;height:auto;display:block}
+.diyas{margin-top:8px}.drow{display:flex;gap:6px;flex-wrap:wrap}.drow figure{margin:0;text-align:center}.drow figcaption{font:600 12px Fredoka;color:#fff}
+.flame{transform-origin:0 -26px;animation:flick 1.4s ease-in-out infinite alternate}.glow{animation:glow 2s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.08) rotate(3deg)}}@keyframes glow{from{opacity:.15}to{opacity:.4}}
+.rain{animation:rain .9s linear infinite}@keyframes rain{from{transform:translateY(-6px);opacity:0}30%{opacity:1}to{transform:translateY(10px);opacity:0}}
+.petal{animation:petal 5s ease-in-out infinite}@keyframes petal{50%{transform:translate(6px,10px)}}
+.twinkle{animation:tw 2.4s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}
+.garden.night .lbl,.garden.night .status{color:#fff}
+.capban[hidden]{display:none}
+.capban{background:#fff6cc;border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin:6px 0 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.capsule{background:#fff6cc;text-align:center}.capsule .seal{font-size:34px}.capsule.ready{background:#ffe3ef}
+.ctext{white-space:pre-wrap;font:600 23px/1.35 Caveat,cursive;margin:12px 0}
+#recsong:empty{display:none}#recsong a,.special a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){.flame,.glow,.rain,.petal,.twinkle{animation:none}}
 .otd{margin-top:22px;padding:14px 16px;background:var(--sky);color:#fff;border-radius:16px;border:2.5px solid var(--ink);transform:rotate(.6deg)}
 .note{background:#fff;border-radius:18px;padding:16px;margin-top:12px;border:2.5px solid var(--ink)}
 .section{margin-top:28px}
@@ -137,6 +150,7 @@ body.locked .wrap,body.locked .nav{visibility:hidden}
   </header>
 
   <section id="today">
+    <div class="capban" id="capban" hidden></div>
     <div class="special" id="special" hidden></div>
     <div class="wish" id="wish" hidden></div>
     <div class="row" style="margin:0"><button class="btn s" id="prev" aria-label="Previous day">‹</button><input type="date" id="pick" class="btn s"><button class="btn s" id="next" aria-label="Next day">›</button></div>
@@ -160,11 +174,12 @@ body.locked .wrap,body.locked .nav{visibility:hidden}
   </section>
 
   <section id="book" hidden>
-    <div class="chips" id="booktabs" style="margin-bottom:12px"><button class="chip" data-b="pages">Pages</button><button class="chip" data-b="wishes">Wishes &amp; sayings</button><button class="chip" data-b="letters">Letters</button><button class="chip" data-b="recipes">Recipes</button></div>
+    <div class="chips" id="booktabs" style="margin-bottom:12px"><button class="chip" data-b="pages">Pages</button><button class="chip" data-b="wishes">Wishes &amp; sayings</button><button class="chip" data-b="letters">Letters</button><button class="chip" data-b="recipes">Recipes</button><button class="chip" data-b="songs">Her songs</button></div>
     <div id="bk-pages"><div class="garden" id="garden"></div><div class="stats" id="stats"></div><div class="shelf" id="shelf"></div></div>
     <div id="bk-wishes" hidden><div id="wishlist"></div><div class="section" id="sayings"></div></div>
     <div id="bk-letters" hidden></div>
     <div id="bk-recipes" hidden></div>
+    <div id="bk-songs" hidden></div>
   </section>
 
   <section id="recap" hidden>
@@ -173,6 +188,7 @@ body.locked .wrap,body.locked .nav{visibility:hidden}
     <div class="stage"><canvas id="cv" width="720" height="900"></canvas></div>
     <div class="row" style="justify-content:center"><button class="btn p" id="play">▶ Play the week</button><button class="btn y" id="rec">Save as video</button></div>
     <p class="status" id="wstat" style="text-align:center"></p>
+    <p class="note" id="recsong" style="text-align:center"></p>
   </section>
 
   <section id="settings" hidden>
@@ -202,5 +218,5 @@ body.locked .wrap,body.locked .nav{visibility:hidden}
   <button role="tab" data-v="recap" aria-selected="false" style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Recap</button>
   <button role="tab" data-v="settings" aria-selected="false" style="--c:var(--lilac)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button>
 </nav>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body></html>
