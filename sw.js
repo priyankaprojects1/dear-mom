@@ -1,6 +1,6 @@
 // Keeps the app working offline. Your pages are never cached here — they live in the app's storage and on GitHub.
-const CACHE = "dear-amma-v11";
-const SHELL = ["./", "index.html", "app.js?v=11", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
+const CACHE = "dear-amma-v12";
+const SHELL = ["./", "index.html", "app.js?v=12", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {
